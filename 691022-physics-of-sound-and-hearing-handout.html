@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Physics of sound and hearing · lecture handout</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.legend { margin-top: auto; font-size: .84em; color: var(--muted); border-top: .8pt solid var(--rule); padding-top: 1.5mm }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .75mm 1.5mm }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=4f1a5b16">
+<script src="study/study.js?v=4f1a5b16" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>Nervous System I · NS I Block</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Physics of sound and hearing</h1>
+  <p class="meta">Nattawan Utoomprurkporn, MD, PhD in audiovestibular medicine (UK)</p>
+  <p class="meta">Source: 691022 Physics of sound and hearing 2026.pdf (115 pages; the slides print no numbers, so PDF page numbers are used)</p>
+  <p class="meta">22 topics · 7 past-paper items from AC80–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-1-handouts/691022-physics-of-sound-and-hearing-handout.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h1m1 0h2m1 0h2m1 0h6m1 0h1m1 0h1m3 0h1m1 0h2m1 0h7m-41 1h1m5 0h1m1 0h3m1 0h3m1 0h1m1 0h1m4 0h3m3 0h1m4 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m5 0h1m4 0h1m1 0h1m4 0h1m6 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h6m2 0h1m2 0h1m1 0h1m1 0h1m2 0h4m1 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m6 0h4m2 0h2m1 0h1m2 0h4m1 0h2m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m4 0h1m2 0h3m2 0h1m6 0h1m2 0h1m1 0h2m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h3m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h5m-31 1h1m1 0h2m1 0h3m2 0h1m1 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h5m3 0h1m2 0h1m1 0h2m-41 1h2m1 0h3m5 0h2m1 0h2m1 0h1m1 0h2m2 0h1m4 0h7m1 0h1m1 0h3m-38 1h1m2 0h3m1 0h3m1 0h5m1 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h2m-38 1h1m4 0h2m2 0h1m2 0h2m2 0h3m4 0h2m5 0h2m6 0h1m-40 1h2m1 0h4m1 0h4m4 0h1m2 0h1m2 0h5m1 0h1m1 0h1m3 0h1m1 0h4m-41 1h1m1 0h3m3 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h6m3 0h1m1 0h1m1 0h2m4 0h2m-39 1h1m1 0h1m1 0h1m6 0h1m2 0h5m1 0h2m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h2m-41 1h2m2 0h2m1 0h1m3 0h1m3 0h1m2 0h1m2 0h1m1 0h1m2 0h2m3 0h2m1 0h2m1 0h1m-37 1h1m1 0h1m2 0h3m4 0h1m1 0h2m1 0h1m1 0h3m2 0h1m4 0h3m3 0h1m3 0h1m-41 1h1m1 0h1m4 0h1m4 0h3m5 0h4m1 0h1m1 0h1m5 0h1m1 0h1m1 0h1m-34 1h6m1 0h1m2 0h1m3 0h1m3 0h1m1 0h1m2 0h1m5 0h1m2 0h3m-37 1h1m1 0h2m2 0h4m1 0h1m2 0h6m1 0h2m2 0h3m1 0h1m1 0h3m1 0h2m1 0h1m-41 1h2m1 0h1m2 0h3m1 0h2m4 0h1m2 0h2m3 0h2m1 0h5m2 0h1m1 0h4m-37 1h1m1 0h1m1 0h1m3 0h3m1 0h1m3 0h1m3 0h4m1 0h1m1 0h2m1 0h4m2 0h2m-39 1h1m2 0h2m2 0h2m2 0h1m3 0h2m1 0h6m3 0h1m3 0h3m1 0h3m-39 1h2m1 0h2m1 0h1m3 0h1m4 0h1m1 0h1m3 0h4m4 0h2m1 0h3m4 0h1m-40 1h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h8m5 0h1m2 0h1m1 0h1m-41 1h2m2 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h4m1 0h2m1 0h1m2 0h2m1 0h1m-41 1h4m1 0h2m2 0h2m4 0h2m2 0h2m1 0h1m1 0h3m1 0h1m2 0h7m1 0h2m-41 1h1m1 0h2m1 0h1m2 0h1m1 0h2m3 0h2m1 0h1m2 0h3m3 0h1m3 0h2m3 0h2m-36 1h3m1 0h1m1 0h2m3 0h4m1 0h4m1 0h3m4 0h4m1 0h3m1 0h2m-39 1h3m3 0h2m1 0h1m1 0h1m1 0h2m2 0h2m4 0h2m1 0h2m3 0h1m1 0h1m2 0h2m-40 1h1m1 0h2m2 0h2m4 0h2m1 0h3m1 0h1m1 0h2m4 0h1m1 0h1m3 0h3m1 0h2m-31 1h1m2 0h3m3 0h3m2 0h2m4 0h3m3 0h1m1 0h1m1 0h1m-38 1h2m2 0h2m3 0h1m1 0h2m1 0h1m1 0h1m2 0h2m4 0h13m-31 1h1m3 0h2m2 0h6m1 0h1m1 0h1m2 0h2m2 0h1m3 0h1m1 0h3m-41 1h7m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m4 0h1m1 0h1m2 0h5m1 0h1m1 0h3m-39 1h1m5 0h1m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m3 0h2m5 0h1m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m4 0h1m1 0h4m3 0h2m1 0h2m1 0h2m1 0h1m2 0h5m1 0h2m-40 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m3 0h2m1 0h1m3 0h3m2 0h1m4 0h2m1 0h1m-40 1h1m1 0h3m1 0h1m1 0h2m2 0h2m4 0h2m1 0h1m2 0h2m2 0h3m1 0h1m2 0h1m1 0h4m-41 1h1m5 0h1m4 0h2m2 0h4m2 0h4m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-40 1h7m1 0h1m1 0h1m2 0h5m2 0h6m1 0h2m1 0h1m1 0h2m5 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/16QUEVRAwHjOvzC7fbM62mYc6LC93cNeo"><svg viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#18202c" d="M0 0.5h7m1 0h1m5 0h3m1 0h2m4 0h1m3 0h1m1 0h7m-37 1h1m5 0h1m1 0h1m1 0h3m1 0h3m3 0h3m5 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m1 0h2m2 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m3 0h3m1 0h1m1 0h3m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h4m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m3 0h2m1 0h2m2 0h2m1 0h4m1 0h2m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h2m1 0h1m9 0h1m2 0h4m-29 1h1m2 0h6m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m3 0h3m2 0h1m1 0h3m-37 1h2m1 0h1m1 0h1m3 0h1m1 0h3m6 0h1m1 0h4m3 0h1m1 0h5m-35 1h8m2 0h1m1 0h1m3 0h1m3 0h3m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m-37 1h1m2 0h3m1 0h1m2 0h1m3 0h2m1 0h2m3 0h1m1 0h1m1 0h11m-37 1h1m2 0h1m2 0h1m2 0h2m2 0h2m4 0h2m2 0h2m2 0h2m1 0h2m2 0h1m1 0h1m-37 1h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h3m3 0h2m1 0h5m2 0h2m1 0h2m-35 1h1m2 0h4m1 0h2m1 0h5m1 0h1m2 0h1m4 0h4m1 0h5m-37 1h1m1 0h1m1 0h2m4 0h4m1 0h1m1 0h3m3 0h1m2 0h2m3 0h1m1 0h4m-37 1h2m1 0h1m2 0h1m1 0h5m1 0h4m2 0h3m1 0h2m4 0h1m1 0h1m1 0h1m1 0h1m-37 1h2m3 0h1m4 0h4m2 0h3m1 0h1m1 0h2m3 0h1m3 0h1m2 0h1m-32 1h1m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m2 0h1m1 0h3m2 0h5m1 0h1m2 0h1m-37 1h1m2 0h3m1 0h1m1 0h2m1 0h3m10 0h1m1 0h2m2 0h1m1 0h1m2 0h1m-37 1h2m3 0h2m3 0h1m2 0h1m1 0h1m1 0h1m5 0h2m1 0h9m-35 1h6m2 0h1m1 0h2m1 0h4m2 0h1m1 0h3m1 0h4m3 0h1m1 0h1m1 0h1m-37 1h2m1 0h4m2 0h1m1 0h2m1 0h5m3 0h2m3 0h3m1 0h1m1 0h1m2 0h1m-37 1h3m1 0h1m2 0h4m2 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h4m1 0h1m-34 1h1m1 0h2m1 0h1m2 0h1m1 0h6m1 0h1m2 0h3m1 0h2m1 0h2m4 0h1m-37 1h1m1 0h1m2 0h1m1 0h2m7 0h1m2 0h3m5 0h2m1 0h1m1 0h1m-33 1h3m1 0h1m1 0h2m1 0h3m1 0h1m2 0h4m1 0h2m1 0h4m3 0h1m2 0h3m-37 1h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2m1 0h2m2 0h2m1 0h1m-37 1h1m2 0h4m2 0h1m1 0h1m4 0h1m3 0h1m1 0h4m1 0h6m1 0h2m-28 1h1m2 0h1m2 0h3m2 0h1m5 0h1m2 0h1m3 0h1m1 0h1m1 0h1m-37 1h7m1 0h1m2 0h1m3 0h1m3 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m1 0h4m2 0h6m2 0h2m1 0h1m1 0h2m3 0h1m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m4 0h1m3 0h1m2 0h7m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m7 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h2m2 0h2m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m3 0h2m8 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m3 0h3m3 0h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h5m-37 1h7m1 0h1m1 0h2m2 0h3m1 0h1m1 0h1m2 0h2m1 0h3m2 0h1m1 0h2m1 0h1"/></svg><span>All NS I handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC ที่ตรงกับเรื่องนั้นไม่เกิน 4 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้ ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ไม่ใช่แค่ถาม AI ความรู้นอกสไลด์มีแค่ในบรรทัด m.) x.) [USMLE] กับคำอธิบายเฉลย และสไลด์จริงอยู่หน้าเดียวกันให้เทียบได้เสมอ</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Sound as a wave</td><td>2–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Frequency and the speed of sound</td><td>6–9</td><td>3</td></tr>
+    <tr><td>3</td><td>Decibels: dB SPL and dB HL</td><td>11–16</td><td>4</td></tr>
+    <tr><td>4</td><td>Equal loudness and sensation level</td><td>17–21</td><td>5</td></tr>
+    <tr><td>5</td><td>Dynamic range, phase and the duplex theory</td><td>22–27</td><td>6</td></tr>
+    <tr><td>6</td><td>Head shadow and interaural time difference</td><td>29–33</td><td>7</td></tr>
+    <tr><td>7</td><td>Where phase cues fail; the ear's parts</td><td>34–38</td><td>8</td></tr>
+    <tr><td>8</td><td>Sound transmission and the pinna</td><td>39–43</td><td>9</td></tr>
+    <tr><td>9</td><td>Ear canal resonance</td><td>45–48</td><td>10</td></tr>
+    <tr><td>10</td><td>Resonance result and the middle ear's problem</td><td>49–54</td><td>11</td></tr>
+    <tr><td>11</td><td>Hydraulic and lever gains</td><td>55–59</td><td>12</td></tr>
+    <tr><td>12</td><td>Buckling, total gain and the cochlea</td><td>61–66</td><td>13</td></tr>
+    <tr><td>13</td><td>Inner ear functions and outer hair cells</td><td>67–72</td><td>14</td></tr>
+    <tr><td>14</td><td>Ototoxicity screening and reading an audiogram</td><td>73–78</td><td>15</td></tr>
+    <tr><td>15</td><td>Audiogram symbols and degree of hearing loss</td><td>80–84</td><td>16</td></tr>
+    <tr><td>16</td><td>Types of hearing loss</td><td>86–89</td><td>17</td></tr>
+    <tr><td>17</td><td>Reading the audiogram; vertigo and the labyrinth</td><td>91–95</td><td>18</td></tr>
+    <tr><td>18</td><td>Vestibular symptoms and the canals' role</td><td>96–99</td><td>19</td></tr>
+    <tr><td>19</td><td>Testing the canals: head thrust and the ampulla</td><td>100–103</td><td>20</td></tr>
+    <tr><td>20</td><td>Gravity, BPPV and canal planes</td><td>104–107</td><td>21</td></tr>
+    <tr><td>21</td><td>Otolith function, SVV, VEMP and the two nerves</td><td>108–111</td><td>22</td></tr>
+    <tr><td>22</td><td>Vestibular neuritis, overall testing and posturography</td><td>112–114</td><td>23</td></tr>
+    <tr><td></td><td>Summary 1: sound physics and the middle ear</td><td>2–64</td><td>24</td></tr>
+    <tr><td></td><td>Summary 2: cochlea, audiogram and balance</td><td>66–114</td><td>25</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 1 of 22</span><span><b>Pages 2–4</b> · p. 2</span></div>
+  <h1>Sound as a wave</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="691022-physics-of-sound-and-hearing-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="691022-physics-of-sound-and-hearing-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="691022-physics-of-sound-and-hearing-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sine model <small>p. 2</small></h2>
+      <ul>
+        <li>A sine wave models sound: amplitude is its height, the <span class="k">wavelength</span> one full cycle.</li>
+      </ul>
+      <h2>What we perceive <small>p. 3</small></h2>
+      <ul>
+        <li>Amplitude → <span class="k">loudness</span>; frequency → <span class="k">pitch</span>.</li>
+        <li>Phase is <span class="k">not directly perceived</span> but can help in some situations.</li>
+      </ul>
+      <h2>In real air <small>p. 4</small></h2>
+      <ul>
+        <li>Sound is alternating <span class="k">condensation</span> and <span class="k">rarefaction</span> of air molecules.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which property of a sound sets its pitch? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Frequency (p. 3).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 2 of 22</span><span><b>Pages 6–9</b> · p. 3</span></div>
+  <h1>Frequency and the speed of sound</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="691022-physics-of-sound-and-hearing-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="691022-physics-of-sound-and-hearing-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="691022-physics-of-sound-and-hearing-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="691022-physics-of-sound-and-hearing-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Period and velocity <small>p. 6–7</small></h2>
+      <ul>
+        <li>velocity = distance / time; one cycle covers one wavelength in one period.</li>
+        <li>So period = wavelength ÷ sound speed; the speed is fixed for a given <span class="k">temperature</span> and air density.</li>
+        <li>At 1 atm: <span class="k">341 m/s</span> at 25 °C and <span class="k">343 m/s</span> at 20 °C.</li>
+      </ul>
+      <h2>Hertz <small>p. 8</small></h2>
+      <ul>
+        <li>Frequency = <span class="k">1 / period</span>: a 10 ms period gives 100 cycles per second (100 Hz).</li>
+      </ul>
+      <h2>Human range <small>p. 9</small></h2>
+      <ul>
+        <li>Hearing spans <span class="k">20–20,000 Hz</span>, best at <span class="k">1000–4000 Hz</span> (speech frequencies).</li>
+        <li>High-frequency hearing <span class="k">declines with age</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Sound wave travel 272.8m in the air with a velocity of 341 m/s. How long does it take for sound to travel? <span class="src">AC80</span>
+        <div class="opts"><span>A. 0.11</span><span>B. 0.8</span><span>C. 8</span><span>D. 80</span><span>E. 800</span></div></li>
+      <li>A sound has a period of 2 ms. What is its frequency? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> time = distance ÷ velocity = 272.8 ÷ 341 = 0.8 s (p. 6). No answer key; worked from the slide formula.</p>
+    <p><b>2.</b> 500 Hz: frequency = 1/period = 1/0.002 s (p. 8).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 3 of 22</span><span><b>Pages 11–16</b> · p. 4</span></div>
+  <h1>Decibels: dB SPL and dB HL</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="691022-physics-of-sound-and-hearing-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="691022-physics-of-sound-and-hearing-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="691022-physics-of-sound-and-hearing-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="691022-physics-of-sound-and-hearing-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Ratio formulas <small>p. 11</small></h2>
+      <ul>
+        <li>Loudness unit: the decibel, on a <span class="k">logarithmic</span> scale.</li>
+        <li>bel = log (I₁/I₂); decibel = 10 log (I₁/I₂).</li>
+        <li>For pressure: 10 log (P₁/P₂)² = <span class="k">20 log (P₁/P₂)</span>.</li>
+      </ul>
+      <h2>Reference levels <small>p. 13</small></h2>
+      <ul>
+        <li>Each dB unit has its own reference: HL, SPL, SL.</li>
+        <li>dB SPL = 20 log (measured pressure / <span class="k">20 µPa</span>).</li>
+      </ul>
+      <h2>Hearing level <small>p. 15–16</small></h2>
+      <ul>
+        <li>0 dB HL is the normal <span class="k">threshold</span> at each frequency, which differs in dB SPL.</li>
+        <li>ANSI S3.6-1996: 125 Hz needs 45 dB SPL, 1000 Hz only <span class="k">7.5</span> dB SPL; speech 20.</li>
+        <li>SPL → HL: <span class="k">subtract</span> the reference (RETSPL); HL → SPL: add it. 60 dB SPL at 1000 Hz = 52.5 dB HL.</li>
+      </ul>
+<div class="aid">
+        <p>x.) not dB HL, whose zero shifts with frequency; dB SPL has one fixed pressure reference.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Convert 60 dB SPL at 1000 Hz to dB HL. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 52.5 dB HL: subtract the 7.5 dB SPL reference (p. 16).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 4 of 22</span><span><b>Pages 17–21</b> · p. 5</span></div>
+  <h1>Equal loudness and sensation level</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="691022-physics-of-sound-and-hearing-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="691022-physics-of-sound-and-hearing-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="691022-physics-of-sound-and-hearing-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="691022-physics-of-sound-and-hearing-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Contours <small>p. 17</small></h2>
+      <ul>
+        <li>Equal-loudness contours (ISO 226:2003) in <span class="k">phon</span>; the lowest curve is the <span class="k">hearing threshold</span>.</li>
+        <li>Hearing is most sensitive around 3–4 kHz, where the lowest curve dips.</li>
+      </ul>
+      <h2>Calculating dB HL <small>p. 18</small></h2>
+      <ul>
+        <li>Same formula with a new reference: the frequency's own <span class="k">threshold pressure</span>.</li>
+        <li>Equivalently: dB HL = dB SPL minus the frequency's reference SPL (8000 Hz: 13 as printed; the p. 16 table gives 15.5).</li>
+      </ul>
+      <h2>Sensation level <small>p. 20–21</small></h2>
+      <ul>
+        <li>dB SL describes perceived loudness and is used for patients with <span class="k">hearing loss</span>.</li>
+        <li>To give 30 dB above a threshold of 50 dB HL, present <span class="k">80 dB HL</span>.</li>
+        <li>dB SL = measured dB HL − the patient's <span class="k">own threshold</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient's threshold is 40 dB HL. What level gives 20 dB SL? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 60 dB HL (p. 21).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 5 of 22</span><span><b>Pages 22–27</b> · p. 6</span></div>
+  <h1>Dynamic range, phase and the duplex theory</h1>
+  <div class="slides">
+    <figure class="slide" data-page="22"><img src="691022-physics-of-sound-and-hearing-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="691022-physics-of-sound-and-hearing-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="691022-physics-of-sound-and-hearing-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="691022-physics-of-sound-and-hearing-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Threshold to discomfort <small>p. 22</small></h2>
+      <ul>
+        <li>Hearing starts at 0 dB HL; up to <span class="k">140 dB SPL</span> is the uncomfortable loudness level (<span class="k">UCL</span>) for most people.</li>
+        <li>The span between them is the dynamic range.</li>
+      </ul>
+      <h2>Degrees of a cycle <small>p. 24</small></h2>
+      <ul>
+        <li>Phase runs 0°, 90° (peak), 180°, 270° (trough), <span class="k">360°</span> per cycle.</li>
+      </ul>
+      <h2>Lord Rayleigh, 1907 <small>p. 26–27</small></h2>
+      <ul>
+        <li>High frequency → <span class="k">interaural level difference</span> (ILD); low frequency → <span class="k">interaural time difference</span> (ITD).</li>
+        <li>Sound from the right: louder and <span class="k">earlier</span> at the right ear; same frequency; phase differs by period.</li>
+      </ul>
+<div class="aid">
+        <p>x.) not ITD, which uses arrival time at low frequencies; ILD uses loudness at high frequencies.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cue localizes a 4000 Hz tone? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Interaural level difference (p. 26).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 6 of 22</span><span><b>Pages 29–33</b> · p. 7</span></div>
+  <h1>Head shadow and interaural time difference</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="691022-physics-of-sound-and-hearing-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="691022-physics-of-sound-and-hearing-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="691022-physics-of-sound-and-hearing-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="691022-physics-of-sound-and-hearing-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two ears 23 cm apart <small>p. 29</small></h2>
+      <ul>
+        <li>The head blocks short high-frequency waves, so the far ear gets a <span class="k">quieter</span> sound; long low-frequency waves wrap around it.</li>
+      </ul>
+      <h2>Calculating the delay <small>p. 31–32</small></h2>
+      <ul>
+        <li>Δtime = Δdistance / velocity = 0.23 m ÷ 343 m/s = <span class="k">0.67 ms</span>.</li>
+      </ul>
+      <h2>Direction changes the delay <small>p. 33</small></h2>
+      <ul>
+        <li>Straight ahead: <span class="k">zero</span> delay; turned to one side: some; directly beside the head: <span class="k">maximum</span> (the caption prints ILD).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Differences in amplitude leads to which value is used to determine direction of sound? <span class="src">AC81</span>
+        <div class="opts"><span>A. Interaural time difference</span><span>B. Interaural level difference</span><span>C. Interaural phase difference</span><span>D. Doppler</span><span>E. Phase</span></div></li>
+      <li>What is the largest interaural time difference for ears 23 cm apart? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> An amplitude difference between the ears is the interaural level difference, used for high frequencies (p. 26). Peer key B.</p>
+    <p><b>2.</b> About 0.67 ms (p. 32).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 7 of 22</span><span><b>Pages 34–38</b> · p. 8</span></div>
+  <h1>Where phase cues fail; the ear's parts</h1>
+  <div class="slides">
+    <figure class="slide" data-page="34"><img src="691022-physics-of-sound-and-hearing-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="691022-physics-of-sound-and-hearing-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="691022-physics-of-sound-and-hearing-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="691022-physics-of-sound-and-hearing-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Low versus high frequency <small>p. 34–35</small></h2>
+      <ul>
+        <li>Long waves reach the two ears at clearly different phases, so direction is <span class="k">unambiguous</span>.</li>
+        <li>When the wavelength is twice the head width, the ears get 0° and 180°, which is <span class="k">ambiguous</span>; shorter waves confuse it more.</li>
+      </ul>
+      <h2>The cut point <small>p. 36</small></h2>
+      <ul>
+        <li>Half a cycle = 23 cm, so wavelength = 0.46 m, period = 0.46 ÷ 343 = 0.00134 s, frequency ≈ <span class="k">746 Hz</span>.</li>
+      </ul>
+      <h2>Outer, middle, inner <small>p. 38</small></h2>
+      <ul>
+        <li>Outer ear (หูชั้นนอก), <span class="k">eardrum</span> (เยื่อแก้วหู), middle ear (หูชั้นกลาง), inner ear (หูชั้นใน).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Above roughly what frequency do phase cues become ambiguous? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> About 746 Hz (p. 36).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 8 of 22</span><span><b>Pages 39–43</b> · p. 9</span></div>
+  <h1>Sound transmission and the pinna</h1>
+  <div class="slides">
+    <figure class="slide" data-page="39"><img src="691022-physics-of-sound-and-hearing-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="691022-physics-of-sound-and-hearing-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="691022-physics-of-sound-and-hearing-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="691022-physics-of-sound-and-hearing-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Path of sound into the ear (p. 39)</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  P["Pinna"] --> C["Ear canal"]
+  C --> D["Eardrum"]
+  D --> M["Middle ear"]
+  M --> I["Inner ear"]
+  I --> N["Cranial nerve VIII"]
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Path <small>p. 39</small></h2>
+      <ul>
+        <li>Pinna → ear canal → eardrum → middle ear → inner ear → <span class="k">cranial nerve VIII</span>.</li>
+      </ul>
+      <h2>Localization <small>p. 41–42</small></h2>
+      <ul>
+        <li>Helps localize sound, especially <span class="k">front–back</span>, because the curve gathers sound from in front.</li>
+        <li>Up–down comes from pinna and head shape cues: the <span class="k">head-related transfer function</span> (HRTF).</li>
+      </ul>
+      <h2>Amplification <small>p. 43</small></h2>
+      <ul>
+        <li>Not much: it acts as a <span class="k">cone</span> that gathers sound into the canal. Bats use their ears for sonar.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which direction does the pinna help most with? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S8E4 “What Is It About Men” (ear replantation): Keith loses an ear and fractures his spine in a comic convention stampede.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Front–back, plus up–down through the head-related transfer function (p. 41).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 9 of 22</span><span><b>Pages 45–48</b> · p. 10</span></div>
+  <h1>Ear canal resonance</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="691022-physics-of-sound-and-hearing-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="691022-physics-of-sound-and-hearing-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="691022-physics-of-sound-and-hearing-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="691022-physics-of-sound-and-hearing-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Closed tube <small>p. 45</small></h2>
+      <ul>
+        <li>The canal is a cylinder that boosts sound at its own natural frequency; with a length of <span class="k">3 cm</span> the calculation gives <span class="k">3000–4000 Hz</span>, matching real ear measurement (REM).</li>
+      </ul>
+      <h2>Where damage shows <small>p. 46</small></h2>
+      <ul>
+        <li>These frequencies are amplified most, so people with loud <span class="k">noise exposure</span> usually lose hearing there, with a dip at <span class="k">4000 Hz</span>.</li>
+      </ul>
+      <h2>Quarter-wave length <small>p. 47–48</small></h2>
+      <ul>
+        <li>p. 47 gives the canal as about <span class="k">2.3 cm</span>.</li>
+        <li>The resonating wavelength is <span class="k">four times</span> the canal length: 4 × 2.3 = 9.2 cm; 0.092 m ÷ 343 m/s = 0.000268 s.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>External acoustic meatus, which is a closed tube, has a distance of 2.5 cm. What is the lowest resonance frequency if air velocity is 340 m/s at 25 celsius. <span class="src">AC81</span>
+        <div class="opts"><span>A. 1360</span><span>B. 1700</span><span>C. 3400</span><span>D. 6800</span><span>E. 12000</span></div></li>
+      <li>จากการทดสอบการได้ยินในหูยักษ์พบว่ายักษ์จะได้ยินเสียงดังที่สุดเป็น resonance frequency ที่3731 Hz อยากทราบว่าหูของยักษ์มีความยาวรูหูสั้นที่สุดได้กี่เมตร (กำหนด v= 341 m/s ที่ 25 องศาเซลเซียส มนุษย์เริ่มได้ยินเสียงที่ 7.5 dB SPL 1000 Hz) <span class="gloss">(A giant hears best at a resonance of 3731 Hz. What is the shortest possible ear-canal length, in metres? (v = 341 m/s at 25 °C; humans start hearing at 7.5 dB SPL at 1000 Hz))</span> <span class="src">AC80</span>
+        <div class="opts"><span>A. 0.02</span><span>B. 0.08</span><span>C. 0.2</span><span>D. 0.8</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S3E12 “One Day, One Room” (cockroach in ear): Cuddy turns House's clinic duty into a game, and one clinic patient arrives with a cockroach in the ear.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> λ = 4L = 0.1 m; f = 340 ÷ 0.1 = 3400 Hz (p. 48–49). Peer key C.</p>
+    <p><b>2. A</b> L = v ÷ 4f = 341 ÷ 14,924 ≈ 0.023 m (p. 48–49); the dB SPL figure is not needed. No key; worked from the slides.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 10 of 22</span><span><b>Pages 49–54</b> · p. 11</span></div>
+  <h1>Resonance result and the middle ear's problem</h1>
+  <div class="slides">
+    <figure class="slide" data-page="49"><img src="691022-physics-of-sound-and-hearing-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="691022-physics-of-sound-and-hearing-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="691022-physics-of-sound-and-hearing-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="691022-physics-of-sound-and-hearing-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The answer <small>p. 49</small></h2>
+      <ul>
+        <li>Frequency = 1 ÷ 0.000268 s ≈ <span class="k">3731 Hz</span>; it varies a little with canal length.</li>
+      </ul>
+      <h2>Impedance mismatch <small>p. 51</small></h2>
+      <ul>
+        <li>Sound passing from air into <span class="k">water</span> is mostly reflected; only a little crosses.</li>
+      </ul>
+      <h2>Area ratio <small>p. 53–54</small></h2>
+      <ul>
+        <li>Pressure on the eardrum (A₁) is passed by the <span class="k">ossicular chain</span> to the oval window (A₂).</li>
+        <li>P₁ × A₁ = P₂ × A₂, so <span class="k">A₁/A₂ = P₂/P₁</span>: the small oval window gets the larger pressure.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Why does the middle ear need to amplify sound? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Going from air to inner-ear fluid, most sound is reflected (impedance mismatch) (p. 51).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 11 of 22</span><span><b>Pages 55–59</b> · p. 12</span></div>
+  <h1>Hydraulic and lever gains</h1>
+  <div class="slides">
+    <figure class="slide" data-page="55"><img src="691022-physics-of-sound-and-hearing-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="691022-physics-of-sound-and-hearing-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="691022-physics-of-sound-and-hearing-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="691022-physics-of-sound-and-hearing-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Area gain <small>p. 55–56</small></h2>
+      <ul>
+        <li>Eardrum 85 mm², of which <span class="k">two-thirds</span> moves: 55 mm²; stapes footplate 3.2 mm².</li>
+        <li>55 ÷ 3.2 = <span class="k">17 times</span> the pressure = 20 log 17 = <span class="k">24.6 dB</span>, the largest of the three mechanisms.</li>
+      </ul>
+      <h2>Ossicular lever <small>p. 58–59</small></h2>
+      <ul>
+        <li>D₁ is <span class="k">1.3 times</span> D₂, so P₂/P₁ = 1.3, and 20 log 1.3 = <span class="k">2.27 dB</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>How many dB does the area ratio add? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 24.6 dB, from 20 log 17 (p. 56).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 12 of 22</span><span><b>Pages 61–66</b> · p. 13</span></div>
+  <h1>Buckling, total gain and the cochlea</h1>
+  <div class="slides">
+    <figure class="slide" data-page="61"><img src="691022-physics-of-sound-and-hearing-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="691022-physics-of-sound-and-hearing-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="691022-physics-of-sound-and-hearing-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+    <figure class="slide" data-page="66"><img src="691022-physics-of-sound-and-hearing-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Curved eardrum <small>p. 61–62</small></h2>
+      <ul>
+        <li>The cup-shaped drum gathers sound to its centre and <span class="k">doubles</span> it: 20 log 2 = <span class="k">6 dB</span>.</li>
+      </ul>
+      <h2>Three mechanisms together <small>p. 64</small></h2>
+      <ul>
+        <li>24.6 + 2.27 + 6 = <span class="k">33.87 dB</span> in theory; the gain also varies with frequency through resonance.</li>
+      </ul>
+      <h2>Inside the cochlea <small>p. 66</small></h2>
+      <ul>
+        <li>A snail shell of <span class="k">2½ turns</span>: scala vestibuli, scala media and scala tympani.</li>
+        <li>Scala media: <span class="k">Reissner’s membrane</span> above, basilar membrane below, tectorial membrane over the hair cells.</li>
+      </ul>
+<div class="aid">
+        <p>m.) Hey Look, Big gain — Hydraulic 24.6, Lever 2.27, Buckling 6, in dB (coined).</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Sound has dBHL of 20 at 1000 Hz. The middle ear has an application that can magnify sound pressure by 20 fold. What is the dBHL in the inner ear? <span class="src">AC80</span>
+        <div class="opts"><span>A. 12.5</span><span>B. 20</span><span>C. 26</span><span>D. 27.5</span><span>E. 46</span></div></li>
+      <li>What mechanism is used to amplify sound in the middle ear? <span class="src">AC81</span>
+        <div class="opts"><span>A. Lever and hydraulics</span><span>B. Funnel</span><span>C. Doppler shift</span><span>D. Otoacoustic emissions</span><span>E. Sonar</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Gain = 20 log 20 = 26 dB; 20 + 26 = 46 (p. 56). No answer key; worked from the slide formula.</p>
+    <p><b>2. A</b> The hydraulic area ratio plus the ossicular lever, with buckling (p. 55–64). Peer key A.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 13 of 22</span><span><b>Pages 67–72</b> · p. 14</span></div>
+  <h1>Inner ear functions and outer hair cells</h1>
+  <div class="slides">
+    <figure class="slide" data-page="67"><img src="691022-physics-of-sound-and-hearing-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure>
+    <figure class="slide" data-page="69"><img src="691022-physics-of-sound-and-hearing-slides/069.jpg" alt=""><figcaption>p. 69</figcaption></figure>
+    <figure class="slide" data-page="71"><img src="691022-physics-of-sound-and-hearing-slides/071.jpg" alt=""><figcaption>p. 71</figcaption></figure>
+    <figure class="slide" data-page="72"><img src="691022-physics-of-sound-and-hearing-slides/072.jpg" alt=""><figcaption>p. 72</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Three jobs <small>p. 67</small></h2>
+      <ul>
+        <li>Breaks <span class="k">complex sound</span> into simple tones, amplifies it, and turns movement into <span class="k">electrical signals</span> for the nerve.</li>
+      </ul>
+      <h2>Basilar membrane <small>p. 69</small></h2>
+      <ul>
+        <li>Base: narrower, <span class="k">stiffer</span>, thicker; moves with <span class="k">high</span> frequencies.</li>
+        <li>Apex: wider, flexible, thinner; moves with low frequencies.</li>
+      </ul>
+      <h2>Otoacoustic emissions <small>p. 71–72</small></h2>
+      <ul>
+        <li>Outer hair cells move to boost basilar membrane motion, which sends a faint sound <span class="k">back out</span> of the ear (OAE).</li>
+        <li>A present OAE means <span class="k">working</span> outer hair cells.</li>
+        <li>Newborn screening: fast, easy, needs <span class="k">no cooperation</span> from the baby; discovered by Prof David Kemp (UCL).</li>
+      </ul>
+<div class="aid">
+        <p>[USMLE] OAE testing is a standard newborn hearing screen; an absent OAE points to outer hair cell (cochlear) dysfunction.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which end of the basilar membrane responds to high frequencies? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The base: narrow, stiff and thick (p. 69).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 14 of 22</span><span><b>Pages 73–78</b> · p. 15</span></div>
+  <h1>Ototoxicity screening and reading an audiogram</h1>
+  <div class="slides">
+    <figure class="slide" data-page="73"><img src="691022-physics-of-sound-and-hearing-slides/073.jpg" alt=""><figcaption>p. 73</figcaption></figure>
+    <figure class="slide" data-page="75"><img src="691022-physics-of-sound-and-hearing-slides/075.jpg" alt=""><figcaption>p. 75</figcaption></figure>
+    <figure class="slide" data-page="77"><img src="691022-physics-of-sound-and-hearing-slides/077.jpg" alt=""><figcaption>p. 77</figcaption></figure>
+    <figure class="slide" data-page="78"><img src="691022-physics-of-sound-and-hearing-slides/078.jpg" alt=""><figcaption>p. 78</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>OAE as an early warning <small>p. 73</small></h2>
+      <ul>
+        <li>Screens damage from aging, noise and ototoxic drugs (<span class="k">antibiotics</span>, <span class="k">chemotherapy</span>).</li>
+        <li>Shows hair cell damage <span class="k">before</span> the audiogram changes.</li>
+      </ul>
+      <h2>Inner hair cells <small>p. 75</small></h2>
+      <ul>
+        <li>Mechanical movement → <span class="k">cranial nerve</span> → brain.</li>
+      </ul>
+      <h2>The form <small>p. 77–78</small></h2>
+      <ul>
+        <li>Header: name, age, HN, date, audiometer, test number (to <span class="k">compare</span> with earlier tests), reliability good, fair or poor.</li>
+        <li>Pure-tone grid: 250–8000 Hz across; <span class="k">hearing threshold level</span> in dB down the side, −10 to 100+.</li>
+      </ul>
+<div class="aid">
+        <p>[USMLE] Aminoglycosides and cisplatin are the classic ototoxic drugs.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Why use OAE to monitor patients on ototoxic drugs? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> It shows hair cell damage before the audiogram changes (p. 73).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 15 of 22</span><span><b>Pages 80–84</b> · p. 16</span></div>
+  <h1>Audiogram symbols and degree of hearing loss</h1>
+  <div class="slides">
+    <figure class="slide" data-page="80"><img src="691022-physics-of-sound-and-hearing-slides/080.jpg" alt=""><figcaption>p. 80</figcaption></figure>
+    <figure class="slide" data-page="81"><img src="691022-physics-of-sound-and-hearing-slides/081.jpg" alt=""><figcaption>p. 81</figcaption></figure>
+    <figure class="slide" data-page="82"><img src="691022-physics-of-sound-and-hearing-slides/082.jpg" alt=""><figcaption>p. 82</figcaption></figure>
+    <figure class="slide" data-page="84"><img src="691022-physics-of-sound-and-hearing-slides/084.jpg" alt=""><figcaption>p. 84</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Air and bone <small>p. 80–81</small></h2>
+      <ul>
+        <li>Air conduction: right ear <span class="k">red o</span>, masked Δ; left ear <span class="k">blue x</span>, masked □.</li>
+        <li>Bone conduction: right &lt; (masked [), left &gt; (masked ]).</li>
+      </ul>
+      <h2>Masking <small>p. 82</small></h2>
+      <ul>
+        <li>Noise goes to the <span class="k">non-tested</span>, better ear so it cannot help the tested ear.</li>
+      </ul>
+      <h2>WHO grades <small>p. 84</small></h2>
+      <ul>
+        <li>Better-ear average of 500, 1000, 2000 and <span class="k">4000 Hz</span>.</li>
+        <li>Normal up to <span class="k">19.9</span> dB HL; mild 20–34.9; <span class="k">moderate</span> 35–49.9; moderately severe 50–64.9.</li>
+        <li>Severe 65–79.9; profound 80–94.9; <span class="k">complete</span> 95 or more; unilateral: under 20 in the better ear and 35 or more in the worse.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A better-ear average of 42 dB HL is which grade? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Moderate hearing loss, 35–49.9 dB HL (p. 84).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 16 of 22</span><span><b>Pages 86–89</b> · p. 17</span></div>
+  <h1>Types of hearing loss</h1>
+  <div class="slides">
+    <figure class="slide" data-page="86"><img src="691022-physics-of-sound-and-hearing-slides/086.jpg" alt=""><figcaption>p. 86</figcaption></figure>
+    <figure class="slide" data-page="87"><img src="691022-physics-of-sound-and-hearing-slides/087.jpg" alt=""><figcaption>p. 87</figcaption></figure>
+    <figure class="slide" data-page="88"><img src="691022-physics-of-sound-and-hearing-slides/088.jpg" alt=""><figcaption>p. 88</figcaption></figure>
+    <figure class="slide" data-page="89"><img src="691022-physics-of-sound-and-hearing-slides/089.jpg" alt=""><figcaption>p. 89</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Naming the loss from air and bone thresholds (p. 86–89)</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  B{"Bone conduction<br/>≤ 25 dB HL?"} -->|yes| A{"Air conduction<br/>≤ 25 dB HL?"}
+  A -->|yes| N["Normal"]
+  A -->|no| C["Conductive"]
+  B -->|no| G{"Air–bone gap?"}
+  G -->|no| S["Sensorineural"]
+  G -->|yes| X["Mixed"]
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Normal and sensorineural <small>p. 86–87</small></h2>
+      <ul>
+        <li>Normal: air and bone thresholds together at <span class="k">25 dB HL or better</span>.</li>
+        <li>Sensorineural: both worse than 25 dB HL and close together; the fault is in the <span class="k">inner ear</span> or nerve.</li>
+      </ul>
+      <h2>Conductive and mixed <small>p. 88–89</small></h2>
+      <ul>
+        <li>Conductive: bone conduction normal, air conduction worse, an <span class="k">air–bone gap</span>; for example fluid in the middle ear.</li>
+        <li>Mixed: both worse than 25 dB HL, with air worse than bone (a gap).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Bone 15, air 50 dB HL in the same ear: which type of loss? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S1E2 “Mount Rushmore” (ear infection): Shaun refuses to discharge a patient who came in with an ear infection, ordering an MRI and other tests.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Conductive hearing loss, with an air–bone gap (p. 88).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 17 of 22</span><span><b>Pages 91–95</b> · p. 18</span></div>
+  <h1>Reading the audiogram; vertigo and the labyrinth</h1>
+  <div class="slides">
+    <figure class="slide" data-page="91"><img src="691022-physics-of-sound-and-hearing-slides/091.jpg" alt=""><figcaption>p. 91</figcaption></figure>
+    <figure class="slide" data-page="92"><img src="691022-physics-of-sound-and-hearing-slides/092.jpg" alt=""><figcaption>p. 92</figcaption></figure>
+    <figure class="slide" data-page="94"><img src="691022-physics-of-sound-and-hearing-slides/094.jpg" alt=""><figcaption>p. 94</figcaption></figure>
+    <figure class="slide" data-page="95"><img src="691022-physics-of-sound-and-hearing-slides/095.jpg" alt=""><figcaption>p. 95</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Report three things <small>p. 91–92</small></h2>
+      <ul>
+        <li>Side, degree and <span class="k">type</span>: for example right moderate sensorineural loss, left mild conductive loss.</li>
+        <li>Configuration: loss only at 4000–8000 Hz is <span class="k">high-frequency</span> sensorineural loss.</li>
+      </ul>
+      <h2>Sensory mismatch <small>p. 94</small></h2>
+      <ul>
+        <li>Eye, ear and <span class="k">proprioception</span> inputs are compared with a stored central template; a mismatch, such as a faulty ear input, causes vertigo.</li>
+      </ul>
+      <h2>Vestibular anatomy <small>p. 95</small></h2>
+      <ul>
+        <li>Superior, posterior and horizontal canals with their <span class="k">ampullae</span>; utricle and saccule; superior and inferior vestibular nerve with <span class="k">Scarpa</span> ganglia; cochlear and facial nerves alongside.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What three inputs does the brain compare to keep balance? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Eye, ear (vestibular) and proprioception (p. 94).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 18 of 22</span><span><b>Pages 96–99</b> · p. 19</span></div>
+  <h1>Vestibular symptoms and the canals' role</h1>
+  <div class="slides">
+    <figure class="slide" data-page="96"><img src="691022-physics-of-sound-and-hearing-slides/096.jpg" alt=""><figcaption>p. 96</figcaption></figure>
+    <figure class="slide" data-page="97"><img src="691022-physics-of-sound-and-hearing-slides/097.jpg" alt=""><figcaption>p. 97</figcaption></figure>
+    <figure class="slide" data-page="98"><img src="691022-physics-of-sound-and-hearing-slides/098.jpg" alt=""><figcaption>p. 98</figcaption></figure>
+    <figure class="slide" data-page="99"><img src="691022-physics-of-sound-and-hearing-slides/099.jpg" alt=""><figcaption>p. 99</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>With or without hearing loss <small>p. 96–97</small></h2>
+      <ul>
+        <li>With hearing loss: labyrinthitis, Meniere's disease, <span class="k">AICA stroke</span>.</li>
+        <li>Without: vestibular neuritis, <span class="k">BPPV</span>.</li>
+      </ul>
+      <h2>What each part senses <small>p. 98–99</small></h2>
+      <ul>
+        <li>Angular acceleration of the head → the <span class="k">semicircular</span> canals.</li>
+        <li>Linear acceleration and gravity (head position) → <span class="k">saccule and utricle</span> → central nervous system.</li>
+      </ul>
+<div class="aid">
+        <p>x.) not labyrinthitis, which adds hearing loss; vestibular neuritis leaves hearing intact.</p>
+        <p>[USMLE] Meniere disease: episodic vertigo with fluctuating hearing loss, tinnitus and aural fullness.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which vestibular disorders on p. 97 come with hearing loss? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Labyrinthitis, Meniere's disease and AICA stroke (p. 97).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 19 of 22</span><span><b>Pages 100–103</b> · p. 20</span></div>
+  <h1>Testing the canals: head thrust and the ampulla</h1>
+  <div class="slides">
+    <figure class="slide" data-page="100"><img src="691022-physics-of-sound-and-hearing-slides/100.jpg" alt=""><figcaption>p. 100</figcaption></figure>
+    <figure class="slide" data-page="101"><img src="691022-physics-of-sound-and-hearing-slides/101.jpg" alt=""><figcaption>p. 101</figcaption></figure>
+    <figure class="slide" data-page="102"><img src="691022-physics-of-sound-and-hearing-slides/102.jpg" alt=""><figcaption>p. 102</figcaption></figure>
+    <figure class="slide" data-page="103"><img src="691022-physics-of-sound-and-hearing-slides/103.jpg" alt=""><figcaption>p. 103</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Head thrust test <small>p. 100–101</small></h2>
+      <ul>
+        <li>Normal: turning the head toward a canal activates it and the eyes move the <span class="k">opposite way</span>, keeping fixation.</li>
+        <li>Defunct canal: fixation is lost and the patient makes a <span class="k">catch-up saccade</span>.</li>
+        <li>Video head impulse traces give a <span class="k">gain</span> for each canal (p. 101: left lateral 0.29).</li>
+      </ul>
+      <h2>When to suspect a canal problem <small>p. 102</small></h2>
+      <ul>
+        <li>Trouble with angular acceleration, when about to <span class="k">get up or lie down</span>, or when turning the head.</li>
+        <li>Rotation axes: <span class="k">yaw</span>, pitch and roll.</li>
+      </ul>
+      <h2>Crista and cupula <small>p. 103</small></h2>
+      <ul>
+        <li>Hair cells carry <span class="k">stereocilia</span> and a kinocilium that project upward, bathed in <span class="k">endolymph</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which membrane is directly in contact with hair cells in crista ampullaris? <span class="src">AC81</span>
+        <div class="opts"><span>A. Cupula</span><span>B. Otolithic membrane</span><span>C. Basilar membrane</span><span>D. Vestibular membrane</span><span>E. Tectorial membrane</span></div></li>
+      <li>What does a positive head thrust test show? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S6E22 “Shiny Happy People” (superior canal dehiscence syndrome): Hayley May, 16, misdiagnosed as paranoid schizophrenic, tries to claw her eyes out.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Crista hair cells project into the cupula (p. 103); the otolithic membrane belongs to the maculae. Peer key A.</p>
+    <p><b>2.</b> A catch-up saccade after the head turn toward the defunct canal (p. 100).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 20 of 22</span><span><b>Pages 104–107</b> · p. 21</span></div>
+  <h1>Gravity, BPPV and canal planes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="104"><img src="691022-physics-of-sound-and-hearing-slides/104.jpg" alt=""><figcaption>p. 104</figcaption></figure>
+    <figure class="slide" data-page="105"><img src="691022-physics-of-sound-and-hearing-slides/105.jpg" alt=""><figcaption>p. 105</figcaption></figure>
+    <figure class="slide" data-page="106"><img src="691022-physics-of-sound-and-hearing-slides/106.jpg" alt=""><figcaption>p. 106</figcaption></figure>
+    <figure class="slide" data-page="107"><img src="691022-physics-of-sound-and-hearing-slides/107.jpg" alt=""><figcaption>p. 107</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Canals and gravity <small>p. 104</small></h2>
+      <ul>
+        <li>Semicircular canals cannot sense gravity, except in BPPV, when loose <span class="k">otoconia</span> fall into a canal.</li>
+      </ul>
+      <h2>Planes <small>p. 105</small></h2>
+      <ul>
+        <li>Lateral canals tilt about <span class="k">20°</span> from horizontal; anterior and posterior canals lie diagonally, with the ears <span class="k">84 mm</span> apart.</li>
+      </ul>
+      <h2>Dix-Hallpike <small>p. 106</small></h2>
+      <ul>
+        <li>Turn the head <span class="k">45°</span> to the right, lay the patient supine <span class="k">right-ear-down</span>, and extend the neck 20°; note the latency, duration and direction of nystagmus.</li>
+      </ul>
+      <h2>Otolith organs <small>p. 107</small></h2>
+      <ul>
+        <li>Next: the <span class="k">saccule</span> and utricle.</li>
+      </ul>
+<div class="aid">
+        <p>[USMLE] BPPV: brief vertigo on changing head position; Dix-Hallpike diagnoses posterior canal BPPV and the Epley maneuver treats it.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In the Dix-Hallpike test, how far is the head turned first? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 45° to the tested side, then right-ear-down with 20° neck extension (p. 106).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 21 of 22</span><span><b>Pages 108–111</b> · p. 22</span></div>
+  <h1>Otolith function, SVV, VEMP and the two nerves</h1>
+  <div class="slides">
+    <figure class="slide" data-page="108"><img src="691022-physics-of-sound-and-hearing-slides/108.jpg" alt=""><figcaption>p. 108</figcaption></figure>
+    <figure class="slide" data-page="109"><img src="691022-physics-of-sound-and-hearing-slides/109.jpg" alt=""><figcaption>p. 109</figcaption></figure>
+    <figure class="slide" data-page="110"><img src="691022-physics-of-sound-and-hearing-slides/110.jpg" alt=""><figcaption>p. 110</figcaption></figure>
+    <figure class="slide" data-page="111"><img src="691022-physics-of-sound-and-hearing-slides/111.jpg" alt=""><figcaption>p. 111</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>How the maculae respond <small>p. 108</small></h2>
+      <ul>
+        <li>Linear acceleration or head tilt shifts the <span class="k">otolithic membrane</span>, bending stereocilia toward or away from the kinocilium: stimulation or <span class="k">inhibition</span>.</li>
+      </ul>
+      <h2>Subjective visual vertical <small>p. 109</small></h2>
+      <ul>
+        <li>The patient sets a line to true vertical, for example in a <span class="k">bucket test</span>.</li>
+      </ul>
+      <h2>Myogenic potentials <small>p. 110</small></h2>
+      <ul>
+        <li>oVEMP: recorded from the <span class="k">inferior oblique</span> under the eye (n10).</li>
+        <li>cVEMP: recorded from the <span class="k">sternocleidomastoid</span> (p13, n23); p. 110 sets normal traces beside a right-sided vestibular loss.</li>
+      </ul>
+      <h2>Superior and inferior divisions <small>p. 111</small></h2>
+      <ul>
+        <li>Superior vestibular nerve: anterior and lateral canals, utricle, <span class="k">part of the saccule</span>.</li>
+        <li>Inferior vestibular nerve: <span class="k">posterior canal</span> and saccule.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which vestibular nerve serves the posterior canal? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The inferior vestibular nerve (p. 111).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Topic 22 of 22</span><span><b>Pages 112–114</b> · p. 23</span></div>
+  <h1>Vestibular neuritis, overall testing and posturography</h1>
+  <div class="slides">
+    <figure class="slide" data-page="112"><img src="691022-physics-of-sound-and-hearing-slides/112.jpg" alt=""><figcaption>p. 112</figcaption></figure>
+    <figure class="slide" data-page="113"><img src="691022-physics-of-sound-and-hearing-slides/113.jpg" alt=""><figcaption>p. 113</figcaption></figure>
+    <figure class="slide" data-page="114"><img src="691022-physics-of-sound-and-hearing-slides/114.jpg" alt=""><figcaption>p. 114</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>A partial lesion <small>p. 112</small></h2>
+      <ul>
+        <li>Vestibular neuritis spares the <span class="k">inferior division</span> (Fetter &amp; Dichgans, Brain 1996): it is a partial lesion of the superior division, affecting horizontal and anterior canal afferents.</li>
+      </ul>
+      <h2>Whole-system tests <small>p. 113–114</small></h2>
+      <ul>
+        <li>p. 113 repeats the nerve map to judge the whole system.</li>
+        <li>Posturography: <span class="k">six conditions</span>, eyes open, closed or with a moving visual surround, on a fixed or <span class="k">sway-referenced</span> surface.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which vestibular nerve division does vestibular neuritis spare? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The inferior division (p. 112).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Summary 1 of 2</span><span><b>Pages 2–64</b> · p. 24</span></div>
+  <h1>Summary 1: sound physics and the middle ear</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Waves and decibels <small>p. 2–22</small></h2>
+      <ul>
+        <li>Frequency = 1/period; sound travels <span class="k">343 m/s</span> at 20 °C.</li>
+        <li>dB = 20 log (P₁/P₂); dB SPL uses 20 µPa; dB HL uses the normal <span class="k">threshold</span> at each frequency.</li>
+      </ul>
+      <h2>Localization and gain <small>p. 24–64</small></h2>
+      <ul>
+        <li>High frequency → ILD; low frequency → ITD (up to <span class="k">0.67 ms</span>); cut point about 746 Hz.</li>
+        <li>Canal resonance ≈ <span class="k">3731 Hz</span>; middle ear gain ≈ 33.87 dB (24.6 hydraulic + 2.27 lever + 6 buckling).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: A sound gains 10-fold pressure. How many dB is that? <span class="src">Check</span></li>
+      <li>Think: Why do noise-exposed workers lose hearing around 4000 Hz first? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 20 log 10 = 20 dB (p. 11).</p>
+    <p><b>2.</b> The ear canal resonates at 3000–4000 Hz, so those frequencies reach the cochlea loudest (p. 45–46).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Sound and hearing · Summary 2 of 2</span><span><b>Pages 66–114</b> · p. 25</span></div>
+  <h1>Summary 2: cochlea, audiogram and balance</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Cochlea and audiogram <small>p. 66–92</small></h2>
+      <ul>
+        <li>Base = <span class="k">high</span> frequency; a present OAE means working outer hair cells.</li>
+        <li>Normal: air and bone ≤ 25 dB HL; conductive: <span class="k">air–bone gap</span>; sensorineural: both down together; mixed: both down with a gap.</li>
+      </ul>
+      <h2>Balance <small>p. 94–114</small></h2>
+      <ul>
+        <li>Canals sense <span class="k">angular</span> acceleration; saccule and utricle sense linear acceleration and gravity.</li>
+        <li>Head thrust → catch-up saccade; Dix-Hallpike for BPPV; VEMP for the otoliths; neuritis spares the <span class="k">inferior</span> division.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which bedside test finds a defunct horizontal canal? <span class="src">Check</span></li>
+      <li>Think: Why does BPPV let a canal sense gravity? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The head thrust test, shown by a catch-up saccade (p. 100).</p>
+    <p><b>2.</b> Loose otoconia fall into the canal and move with gravity, deflecting the cupula (p. 104).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>
