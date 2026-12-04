@@ -110,6 +110,8 @@
       }
       return;
     }
+    const spot = e.target.closest('.spot');
+    if (spot) return spot.classList.toggle('big');
     const opt = e.target.closest('.opts span');
     if (opt) return pickOption(opt);
     const cz = e.target.closest('.cz');

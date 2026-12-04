@@ -27,6 +27,8 @@ g.cz:not(.on) text, g.cz:not(.on) tspan { fill: transparent !important }
 g.cz:not(.on) rect, g.cz:not(.on) polygon, g.cz:not(.on) path { fill: #edf0f5 !important }
 .cz.ping { outline: 2px solid var(--accent, #2f3e52); outline-offset: 1px }
 .opts span { cursor: pointer; border-radius: 3px }
+.study .spot img { cursor: zoom-in }
+.study .spot.big img { height: auto; max-width: 92mm; cursor: zoom-out }
 .opts span.right { background: #dff2e7; color: #13744a }
 .opts span.wrong { background: #fbe6df; color: #b02f19; text-decoration: line-through }
 html.showall .cz:not(.on), html.showall .cz:not(.on) * { color: inherit !important; background: none; box-shadow: none }
